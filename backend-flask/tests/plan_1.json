@@ -1,0 +1,2104 @@
+{
+    "loopA": {
+        "meta": {
+            "delta_mm": 1.0,
+            "dt_s": 0.2,
+            "horizon": 60,
+            "loop_mode": "A",
+            "ml_model": "PPO-lite (simulated)",
+            "ml_note": "Flows lightly smoothed by a learned-like post-processor for stability.",
+            "target_mm": 10.0
+        },
+        "sprinklers": [
+            {
+                "id": "S1",
+                "range_cm": 300.0,
+                "x_cm": 202.0,
+                "y_cm": 302.0
+            },
+            {
+                "id": "S2",
+                "range_cm": 300.0,
+                "x_cm": 802.0,
+                "y_cm": 302.0
+            }
+        ],
+        "summaries": {
+            "notes": "Flow levels set 0..10; overlap and outside-lawn penalized; two loop modes alternate which sprinkler sacrifices."
+        },
+        "timeline": [
+            {
+                "actions": [
+                    {
+                        "angle_deg": 0.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 0.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 0,
+                "time_s": 0.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 6.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 6.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 1,
+                "time_s": 0.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 12.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 12.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 2,
+                "time_s": 0.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 18.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 18.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 3,
+                "time_s": 0.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 24.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 24.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 4,
+                "time_s": 0.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 30.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 30.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 5,
+                "time_s": 1.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 36.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 36.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 6,
+                "time_s": 1.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 42.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 42.0,
+                        "flow_level_0_10": 7,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.7,
+                "t": 7,
+                "time_s": 1.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 48.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 48.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.95,
+                "t": 8,
+                "time_s": 1.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 54.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 54.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 9,
+                "time_s": 1.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 60.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 60.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 10,
+                "time_s": 2.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 66.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 66.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 11,
+                "time_s": 2.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 72.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 72.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 12,
+                "time_s": 2.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 78.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 78.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 13,
+                "time_s": 2.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 84.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 84.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 14,
+                "time_s": 2.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 90.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 90.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 15,
+                "time_s": 3.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 96.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 96.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 16,
+                "time_s": 3.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 102.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 102.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 17,
+                "time_s": 3.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 108.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 108.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 18,
+                "time_s": 3.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 114.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 114.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 19,
+                "time_s": 3.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 120.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 120.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 20,
+                "time_s": 4.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 126.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 126.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 21,
+                "time_s": 4.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 132.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 132.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 22,
+                "time_s": 4.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 138.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 138.0,
+                        "flow_level_0_10": 8,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.8,
+                "t": 23,
+                "time_s": 4.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 144.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 144.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 24,
+                "time_s": 4.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 150.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 150.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 25,
+                "time_s": 5.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 156.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 156.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 26,
+                "time_s": 5.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 162.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 162.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 27,
+                "time_s": 5.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 168.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 168.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 28,
+                "time_s": 5.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 174.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 174.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 29,
+                "time_s": 5.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 180.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 180.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 30,
+                "time_s": 6.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 186.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 186.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 31,
+                "time_s": 6.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 192.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 192.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 32,
+                "time_s": 6.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 198.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 198.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 33,
+                "time_s": 6.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 204.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 204.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 34,
+                "time_s": 6.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 210.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 210.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 35,
+                "time_s": 7.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 216.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 216.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 36,
+                "time_s": 7.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 222.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 222.0,
+                        "flow_level_0_10": 8,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.8,
+                "t": 37,
+                "time_s": 7.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 228.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 228.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 38,
+                "time_s": 7.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 234.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 234.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 39,
+                "time_s": 7.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 240.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 240.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 40,
+                "time_s": 8.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 246.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 246.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 41,
+                "time_s": 8.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 252.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 252.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 42,
+                "time_s": 8.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 258.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 258.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 43,
+                "time_s": 8.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 264.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 264.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 44,
+                "time_s": 8.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 270.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 270.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 45,
+                "time_s": 9.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 276.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 276.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 46,
+                "time_s": 9.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 282.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 282.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 47,
+                "time_s": 9.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 288.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 288.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 48,
+                "time_s": 9.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 294.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 294.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 49,
+                "time_s": 9.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 300.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 300.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 50,
+                "time_s": 10.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 306.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 306.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 51,
+                "time_s": 10.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 312.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 312.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.95,
+                "t": 52,
+                "time_s": 10.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 318.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 318.0,
+                        "flow_level_0_10": 7,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.7,
+                "t": 53,
+                "time_s": 10.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 324.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 324.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 54,
+                "time_s": 10.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 330.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 330.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 55,
+                "time_s": 11.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 336.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 336.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 56,
+                "time_s": 11.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 342.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 342.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 57,
+                "time_s": 11.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 348.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 348.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 58,
+                "time_s": 11.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 354.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 354.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 59,
+                "time_s": 11.8
+            }
+        ]
+    },
+    "loopB": {
+        "meta": {
+            "delta_mm": 1.0,
+            "dt_s": 0.2,
+            "horizon": 60,
+            "loop_mode": "B",
+            "ml_model": "PPO-lite (simulated)",
+            "ml_note": "Flows lightly smoothed by a learned-like post-processor for stability.",
+            "target_mm": 10.0
+        },
+        "sprinklers": [
+            {
+                "id": "S1",
+                "range_cm": 300.0,
+                "x_cm": 202.0,
+                "y_cm": 302.0
+            },
+            {
+                "id": "S2",
+                "range_cm": 300.0,
+                "x_cm": 802.0,
+                "y_cm": 302.0
+            }
+        ],
+        "summaries": {
+            "notes": "Flow levels set 0..10; overlap and outside-lawn penalized; two loop modes alternate which sprinkler sacrifices."
+        },
+        "timeline": [
+            {
+                "actions": [
+                    {
+                        "angle_deg": 0.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 0.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 0,
+                "time_s": 0.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 6.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 6.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 1,
+                "time_s": 0.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 12.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 12.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 2,
+                "time_s": 0.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 18.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 18.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 3,
+                "time_s": 0.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 24.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 24.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 4,
+                "time_s": 0.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 30.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 30.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 5,
+                "time_s": 1.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 36.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 36.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 6,
+                "time_s": 1.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 42.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 42.0,
+                        "flow_level_0_10": 7,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.7,
+                "t": 7,
+                "time_s": 1.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 48.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 48.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.95,
+                "t": 8,
+                "time_s": 1.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 54.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 54.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 9,
+                "time_s": 1.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 60.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 60.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 10,
+                "time_s": 2.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 66.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 66.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 11,
+                "time_s": 2.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 72.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 72.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 12,
+                "time_s": 2.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 78.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 78.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 13,
+                "time_s": 2.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 84.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 84.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 14,
+                "time_s": 2.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 90.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 90.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 15,
+                "time_s": 3.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 96.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 96.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 16,
+                "time_s": 3.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 102.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 102.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 17,
+                "time_s": 3.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 108.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 108.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 18,
+                "time_s": 3.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 114.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 114.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 19,
+                "time_s": 3.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 120.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 120.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 20,
+                "time_s": 4.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 126.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 126.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 21,
+                "time_s": 4.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 132.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 132.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 22,
+                "time_s": 4.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 138.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 138.0,
+                        "flow_level_0_10": 8,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.8,
+                "t": 23,
+                "time_s": 4.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 144.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 144.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 24,
+                "time_s": 4.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 150.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 150.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 25,
+                "time_s": 5.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 156.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 156.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 26,
+                "time_s": 5.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 162.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 162.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 27,
+                "time_s": 5.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 168.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 168.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 28,
+                "time_s": 5.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 174.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 174.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 29,
+                "time_s": 5.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 180.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 180.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 30,
+                "time_s": 6.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 186.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 186.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 31,
+                "time_s": 6.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 192.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 192.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 32,
+                "time_s": 6.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 198.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 198.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 33,
+                "time_s": 6.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 204.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 204.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 34,
+                "time_s": 6.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 210.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 210.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 35,
+                "time_s": 7.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 216.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 216.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 36,
+                "time_s": 7.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 222.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 222.0,
+                        "flow_level_0_10": 8,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.8,
+                "t": 37,
+                "time_s": 7.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 228.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 228.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 38,
+                "time_s": 7.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 234.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 234.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 39,
+                "time_s": 7.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 240.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 240.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 40,
+                "time_s": 8.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 246.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 246.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 41,
+                "time_s": 8.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 252.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 252.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 42,
+                "time_s": 8.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 258.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 258.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 43,
+                "time_s": 8.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 264.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 264.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 44,
+                "time_s": 8.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 270.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 270.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 45,
+                "time_s": 9.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 276.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 276.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 46,
+                "time_s": 9.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 282.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 282.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 47,
+                "time_s": 9.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 288.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 288.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 48,
+                "time_s": 9.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 294.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 294.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 49,
+                "time_s": 9.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 300.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 300.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 50,
+                "time_s": 10.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 306.0,
+                        "flow_level_0_10": 10,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 306.0,
+                        "flow_level_0_10": 10,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 1.0,
+                "t": 51,
+                "time_s": 10.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 312.0,
+                        "flow_level_0_10": 9,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 312.0,
+                        "flow_level_0_10": 9,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.95,
+                "t": 52,
+                "time_s": 10.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 318.0,
+                        "flow_level_0_10": 8,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 318.0,
+                        "flow_level_0_10": 7,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.7,
+                "t": 53,
+                "time_s": 10.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 324.0,
+                        "flow_level_0_10": 6,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 324.0,
+                        "flow_level_0_10": 6,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.6,
+                "t": 54,
+                "time_s": 10.8
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 330.0,
+                        "flow_level_0_10": 5,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 330.0,
+                        "flow_level_0_10": 5,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.5,
+                "t": 55,
+                "time_s": 11.0
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 336.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 336.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 56,
+                "time_s": 11.2
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 342.0,
+                        "flow_level_0_10": 4,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 342.0,
+                        "flow_level_0_10": 4,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.4,
+                "t": 57,
+                "time_s": 11.4
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 348.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 348.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 58,
+                "time_s": 11.6
+            },
+            {
+                "actions": [
+                    {
+                        "angle_deg": 354.0,
+                        "flow_level_0_10": 3,
+                        "id": "S1"
+                    },
+                    {
+                        "angle_deg": 354.0,
+                        "flow_level_0_10": 3,
+                        "id": "S2"
+                    }
+                ],
+                "pump_load_01": 0.3,
+                "t": 59,
+                "time_s": 11.8
+            }
+        ]
+    },
+    "message": "Geojson is ready! Proceeding to the machine learning sprinkler optimizer model",
+    "success": true
+}
