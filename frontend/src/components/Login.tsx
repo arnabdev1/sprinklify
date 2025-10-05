@@ -1,15 +1,42 @@
-import React, { useState, type JSX } from "react";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import { AiFillEye, AiFillEyeInvisible } from "react-icons/ai";
-import { CiMail } from "react-icons/ci";
+import { CiMail, CiLock } from "react-icons/ci";
+import { FaArrowLeft, FaCheck, FaSpinner } from "react-icons/fa";
 import { useUserContext } from "../UserContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 const Login: React.FC = () => {
   const navigate = useNavigate();
   const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"success" | "error">("success");
   const { setLogin } = useUserContext();
   const [form, setForm] = useState({ email: "", password: "" });
-  const [message, setMessage] = useState("");
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.6,
+        ease: "easeOut"
+      }
+    }
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -17,6 +44,9 @@ const Login: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoading(true);
+    setMessage("");
+    
     try {
       const res = await fetch("http://localhost:5050/api/login", {
         method: "POST",
@@ -26,79 +56,177 @@ const Login: React.FC = () => {
       const data = await res.json();
       if (data.success) {
         setMessage("Login successful!");
+        setMessageType("success");
         setLogin(true);
-        navigate("/home");
-      } else setMessage(data.message || "Login failed");
+        setTimeout(() => navigate("/home"), 1000);
+      } else {
+        setMessage(data.message || "Login failed");
+        setMessageType("error");
+      }
     } catch (err) {
       console.error(err);
       setMessage("Something went wrong");
+      setMessageType("error");
+    } finally {
+      setIsLoading(false);
     }
   };
 
   return (
-    <div className="flex flex-col items-center justify-center h-[500px] bg-transparent text-white">
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="fixed top-0 left-0 w-full h-full object-cover z-[-1]"
+    <div className="relative min-h-screen w-full overflow-hidden bg-transparent">
+      {/* Animated overlay effects */}
+      <div className="fixed inset-0 z-0">
+        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-purple-900/20 to-transparent" />
+      </div>
+
+      {/* Back Button */}
+      <motion.div
+        initial={{ opacity: 0, x: -20 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: 0.2 }}
+        className="absolute top-6 left-6 z-20"
       >
-        <source src="/f1bg.mp4" type="video/mp4" />
-        Your browser does not support the video tag.
-      </video>
-      <div className="flex flex-col md:w-[40%] w-[90%]">
-        <h2 className="text-[35px] md:mb-[40px] mb-[20px] font-[300]">
-          Log In
-        </h2>
-        {message && <div className="mt-4 text-green-400">{message}</div>}
-        <form className="space-y-4" onSubmit={handleSubmit}>
-          <div className="w-full h-[60px] border-[1px] rounded-md flex flex-row px-3 justify-between items-center mb-4">
-            <div className="flex flex-col w-[80%] justify-around">
-              <span className="text-[10px] font-semibold opacity-90 text-white">
-                EMAIL ADDRESS
-              </span>
+        <Link to="/">
+          <motion.button
+            whileHover={{ scale: 1.05, x: -2 }}
+            whileTap={{ scale: 0.95 }}
+            className="flex items-center gap-2 px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white hover:bg-white/20 transition-all duration-300"
+          >
+            <FaArrowLeft className="text-sm" />
+            Back
+          </motion.button>
+        </Link>
+      </motion.div>
+
+      {/* Main Content */}
+      <div className="relative z-10 flex items-center justify-center min-h-screen px-4">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.6 }}
+          className="w-full max-w-md"
+        >
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+            className="bg-white/10 backdrop-blur-md rounded-2xl p-8 border border-white/20 shadow-2xl"
+          >
+            {/* Header */}
+            <motion.div variants={itemVariants} className="text-center mb-8">
+              <h2 className="text-3xl font-bold text-white mb-2">Welcome Back</h2>
+              <p className="text-gray-300">Sign in to your account</p>
+            </motion.div>
+
+            {/* Message */}
+            {message && (
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className={`mb-6 p-4 rounded-lg flex items-center gap-2 ${
+                  messageType === "success" 
+                    ? "bg-green-500/20 border border-green-500/30 text-green-300" 
+                    : "bg-red-500/20 border border-red-500/30 text-red-300"
+                }`}
+              >
+                {messageType === "success" ? <FaCheck /> : "⚠️"}
+                {message}
+              </motion.div>
+            )}
+
+            {/* Form */}
+            <motion.form variants={itemVariants} onSubmit={handleSubmit} className="space-y-6">
+              {/* Email Field */}
+              <motion.div variants={itemVariants} className="space-y-2">
+                <label className="text-sm font-medium text-gray-300 block">
+                  Email Address
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <CiMail className="text-gray-400 text-xl" />
+                  </div>
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
                 required
-                placeholder="Enter your email address"
-                className="w-full outline-none bg-transparent text-white text-[12px]"
+                    placeholder="Enter your email"
+                    className="w-full pl-12 pr-4 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all duration-300"
               />
             </div>
-            <CiMail className="text-[20px]" />
+              </motion.div>
+
+              {/* Password Field */}
+              <motion.div variants={itemVariants} className="space-y-2">
+                <label className="text-sm font-medium text-gray-300 block">
+                  Password
+                </label>
+                <div className="relative">
+                  <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <CiLock className="text-gray-400 text-xl" />
           </div>
-          <div className="w-full h-[60px] border-[1px] rounded-md flex flex-row px-3 justify-between items-center mb-4">
-            <div className="flex flex-col w-[80%] justify-around">
-              <span className="text-[10px] font-semibold opacity-90 text-white">
-                Password
-              </span>
               <input
                 type={showPassword ? "text" : "password"}
                 name="password"
                 value={form.password}
                 onChange={handleChange}
                 required
-                placeholder="Enter password"
-                className="w-full outline-none bg-transparent text-white text-[12px]"
-              />
-            </div>
-                <div onClick={() => setShowPassword(!showPassword)}>
-                {showPassword ? (<AiFillEyeInvisible size={24} /> as JSX.Element) : <AiFillEye size={24} />}
+                    placeholder="Enter your password"
+                    className="w-full pl-12 pr-12 py-3 bg-white/5 border border-white/20 rounded-xl text-white placeholder-gray-400 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-400/20 transition-all duration-300"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-white transition-colors duration-200"
+                  >
+                    {showPassword ? <AiFillEyeInvisible size={20} /> : <AiFillEye size={20} />}
+                  </button>
                 </div>
-          </div>
-          <div className="flex justify-between items-center">
-            <span className="text-light underline cursor-pointer">Forgot Password?</span>
-            <button
+              </motion.div>
+
+              {/* Forgot Password */}
+              <motion.div variants={itemVariants} className="flex justify-end">
+                <span className="text-sm text-blue-400 hover:text-blue-300 cursor-pointer underline">
+                  Forgot Password?
+                </span>
+              </motion.div>
+
+              {/* Submit Button */}
+              <motion.button
+                variants={itemVariants}
               type="submit"
-              className="px-6 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600"
+                disabled={isLoading}
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                className="w-full py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-blue-500/25 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
+              >
+                {isLoading ? (
+                  <>
+                    <FaSpinner className="animate-spin" />
+                    Signing In...
+                  </>
+                ) : (
+                  "Sign In"
+                )}
+              </motion.button>
+            </motion.form>
+
+            {/* Sign Up Link */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-6 text-center"
             >
-              Login
-            </button>
-          </div>
-        </form>
+              <p className="text-gray-300">
+                Don't have an account?{" "}
+                <Link to="/signup" className="text-blue-400 hover:text-blue-300 font-semibold underline">
+                  Sign up
+                </Link>
+              </p>
+            </motion.div>
+          </motion.div>
+        </motion.div>
       </div>
     </div>
   );

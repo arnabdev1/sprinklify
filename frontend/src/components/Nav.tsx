@@ -1,56 +1,62 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useUserContext } from '../UserContext';  // Import context hook
+import React from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useUserContext } from '../UserContext';
 
 const links = [
     {
-        name: "home",
-        path: "/",
+        name: "Home",
+        path: "/home",
     },
     {
-        name: "chat",
-        path: "/chat",
-    },
-    {
-        name: "Documentation",
-        path: "/documentation",
-    },
-    {
-        name: "About Us",
-        path: "about",
+        name: "Optimizer",
+        path: "/optimizer",
     },
 ];
 
-const Nav = () => {
-    const { login, setLogin } = useUserContext();  // Access login state from context
-    const pathname = usePathname();
+const Nav: React.FC = () => {
+    const { login, setLogin } = useUserContext();
+    const location = useLocation();
+    const navigate = useNavigate();
+    
     const logout = () => {
         setLogin(false);
-    }
+        navigate("/");
+    };
+
     return (
-        <nav className="flex flex-row justify-center items-center gap-8">
-            {login && 
-            links.map((link, index) => {  // Only render links if logged in
-                return (
-                    <Link
-                        href={link.path}
-                        key={index}
-                        className={`${link.path === pathname &&
-                            "text-[#0000ff] border-b-2 border-[#0000ff]"
-                            } capitalize font-medium hover:text-[#0000ff] transition-all`}
-                    >
-                        {link.name}
-                    </Link>
-                );
-            })      
-            }
-            {login && (<button onClick={logout}  className="transition-all duration-300 p-3 rounded-full text-lg border-white border-2 hover:border-transparent font-light text-white bg-transparent hover:scale-110 hover:bg-[#000000] hover:text-white active:bg-[#0000ff] focus:outline-none focus:text-white active:text-black focus:ring focus:ring-[#ffffff]">
-                                Logout
-                            </button>
-                        )
-            }
+        <nav className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-blue-900/30">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex justify-between items-center h-16">
+                    <div className="flex items-center space-x-8">
+                        <Link to="/home" className="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                            Sprinklify
+                        </Link>
+                        {login && 
+                            links.map((link) => (
+                                <Link
+                                    to={link.path}
+                                    key={link.path}
+                                    className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                                        location.pathname === link.path
+                                            ? "bg-blue-600 text-white shadow-lg"
+                                            : "text-gray-300 hover:text-white hover:bg-blue-600/20"
+                                    }`}
+                                >
+                                    {link.name}
+                                </Link>
+                            ))      
+                        }
+                    </div>
+                    {login && (
+                        <button 
+                            onClick={logout}
+                            className="px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium transition-all duration-300 hover:from-blue-700 hover:to-purple-700 hover:scale-105 shadow-lg hover:shadow-blue-500/25"
+                        >
+                            Logout
+                        </button>
+                    )}
+                </div>
+            </div>
         </nav>
     );
 };

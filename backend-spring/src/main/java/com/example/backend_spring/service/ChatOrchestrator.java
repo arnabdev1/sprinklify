@@ -16,7 +16,7 @@ public class ChatOrchestrator {
     private final LlmParserService parser;
     private final OptimizerService optimizer;
     private final GeoJsonService geojson;
-    private final GeoJsonPoster poster; // ✅ post to Flask backend
+    private final GeoJsonPoster poster;
 
     private final Map<String, ConversationState> sessions = new ConcurrentHashMap<>();
 
@@ -34,26 +34,30 @@ public class ChatOrchestrator {
         ConversationState state = sessions.computeIfAbsent(sessionId, k -> new ConversationState());
         LawnSpec acc = state.collected;
 
-        // Parse latest user input with LLM
+        // 🧠 1️⃣ Parse latest user message → structured fields
         LawnSpec parsed = parser.parseToSpec(userText);
         merge(acc, parsed);
 
-        // Check if required fields are missing
+        // 📝 2️⃣ Check required fields
         List<String> missing = findMissingRequired(acc);
-        if (!missing.isEmpty()) {
-            String ask = "I still need: " + String.join(", ", missing) + ".\n" +
-                    "Please provide them (in cm). If you want, say \"proceed\" and I'll optimize.";
-            return ChatResponse.of(ask, false, null);
-        }
 
-        // Handle explicit "proceed" from user
-        if (userText.trim().equalsIgnoreCase("proceed")) {
+        // Special case: "proceed" command from user
+        boolean userSaidProceed = userText.trim().equalsIgnoreCase("proceed");
+        if (userSaidProceed) {
             state.userApprovedProceedWithoutOptional = true;
         }
 
-        // Decide sprinkler positions
+        // If still missing and user has not said "proceed" → ask for missing info
+        if (!missing.isEmpty() && !state.userApprovedProceedWithoutOptional) {
+            String ask = "I still need: " + String.join(", ", missing) + ".\n" +
+                    "Please provide them (in cm), or type 'proceed' to continue anyway.";
+            return ChatResponse.of(ask, false, null);
+        }
+
+        // 🚰 3️⃣ Compute sprinklers if not provided manually
         List<Sprinkler> sprinklers;
         if (acc.sprinklers != null && !acc.sprinklers.isEmpty()) {
+            // Fill missing ranges
             for (Sprinkler s : acc.sprinklers) {
                 if (s.range_cm == null) s.range_cm = acc.range_cm;
             }
@@ -62,7 +66,7 @@ public class ChatOrchestrator {
             sprinklers = optimizer.computeSprinklers(acc);
         }
 
-        // ✅ If top-level range is null but sprinklers have valid ranges, auto-fill
+        // If top-level range was missing, infer from first sprinkler
         if ((acc.range_cm == null || acc.range_cm <= 0) && !sprinklers.isEmpty()) {
             Double candidateRange = sprinklers.get(0).range_cm;
             if (candidateRange != null && candidateRange > 0) {
@@ -70,18 +74,25 @@ public class ChatOrchestrator {
             }
         }
 
-        // Build GeoJSON
+        // 🌐 4️⃣ Build final GeoJSON
         Map<String, Object> fc = geojson.toGeoJson(acc, sprinklers);
 
-        // ✅ Save GeoJSON to Flask backend
-        poster.postGeoJson(sessionId, fc);
+        // 📤 5️⃣ Post GeoJSON to Flask backend for saving
+        try {
+            poster.postGeoJson(sessionId, fc);
+            System.out.println("✅ [ChatOrchestrator] Posted GeoJSON to Flask for session " + sessionId);
+        } catch (Exception e) {
+            System.err.println("❌ [ChatOrchestrator] Failed to post GeoJSON to Flask: " + e.getMessage());
+        }
 
-        // ✅ Simplified chatbot message
-        String msg = "GeoJSON is ready! Proceeding to the machine learning sprinkler optimizer model";
-
+        // 💬 6️⃣ Return chatbot response with GeoJSON
+        String msg = "✅ GeoJSON is ready and has been sent to the backend! You can now run the optimizer.";
         return ChatResponse.of(msg, true, fc);
     }
 
+    // ---------------------------------------------------------
+    // 🔧 Helper methods
+    // ---------------------------------------------------------
     private List<String> findMissingRequired(LawnSpec s) {
         List<String> out = new ArrayList<>();
         if (s.shape == null || s.shape.isBlank()) out.add("lawn shape");

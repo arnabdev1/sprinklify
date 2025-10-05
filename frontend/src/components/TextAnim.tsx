@@ -1,23 +1,26 @@
 import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import CursorBlinker from "./CursorBlinker";
-export default function TextAnim() {
-  const baseText = "Welcome to Name"; // If `text` is undefined, it will default to an empty string.
+
+interface TextAnimProps {
+  text: string;
+  duration?: number; // optional prop to customize animation speed
+}
+
+export default function TextAnim({ text, duration = 4 }: TextAnimProps) {
   const count = useMotionValue(0);
   const rounded = useTransform(count, (latest) => Math.round(latest));
-  const displayText = useTransform(rounded, (latest) => baseText.slice(0, latest));
+  const displayText = useTransform(rounded, (latest) => text.slice(0, latest));
 
-  // Ensure this runs only on the client side
   useEffect(() => {
-    const controls = animate(count, baseText.length, {
+    const controls = animate(count, text.length, {
       type: "tween",
-      duration: 4,
+      duration,
       ease: "easeInOut",
     });
 
-    // Cleanup the animation on component unmount
     return () => controls.stop();
-  }, [baseText]); // Added baseText as a dependency
+  }, [text, duration]);
 
   return (
     <span>
