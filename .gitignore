@@ -66,6 +66,7 @@ frontend/build/
 frontend/.env
 frontend/venv/   # sometimes people make a local venv here too
 frontend/.eslintcache
+frontend/public/*.mp4
 
 # Local development files
 frontend/.vite/

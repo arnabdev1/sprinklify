@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Public media (don't commit large video files)
+public/*.mp4
+public/*.mov
+public/media/
