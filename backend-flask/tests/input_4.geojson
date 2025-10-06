@@ -1,0 +1,54 @@
+{
+  "features": [
+    {
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              0,
+              0
+            ],
+            [
+              5000,
+              0
+            ],
+            [
+              5000,
+              6000
+            ],
+            [
+              0,
+              6000
+            ],
+            [
+              0,
+              0
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "type": "Feature",
+      "properties": {
+        "shape": "rectangle",
+        "name": "lawn"
+      }
+    },
+    {
+      "geometry": {
+        "coordinates": [
+          2500,
+          3000
+        ],
+        "type": "Point"
+      },
+      "type": "Feature",
+      "properties": {
+        "name": "sprinkler",
+        "id": "S1",
+        "range_cm": 3000
+      }
+    }
+  ],
+  "type": "FeatureCollection"
+}

@@ -11,6 +11,18 @@ const links = [
         name: "Optimizer",
         path: "/optimizer",
     },
+    {
+        name: "Dashboard",
+        path: "/dashboard",
+    },
+    {
+        name: "Lawn Advisor",
+        path: "/advisor",
+    },
+    {
+        name: "Drone",
+        path: "/drone",
+    },
 ];
 
 const Nav: React.FC = () => {
@@ -24,7 +36,7 @@ const Nav: React.FC = () => {
     };
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-black/20 backdrop-blur-md border-b border-blue-900/30">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-gradient-to-b from-black/30 via-black/20 to-black/5 backdrop-blur-md border-b border-blue-900/30">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center h-16">
                     <div className="flex items-center space-x-8">
@@ -38,8 +50,8 @@ const Nav: React.FC = () => {
                                     key={link.path}
                                     className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
                                         location.pathname === link.path
-                                            ? "bg-blue-600 text-white shadow-lg"
-                                            : "text-gray-300 hover:text-white hover:bg-blue-600/20"
+                                            ? "text-white underline decoration-blue-400 underline-offset-4"
+                                            : "text-gray-300 hover:text-white hover:underline hover:decoration-blue-600 hover:underline-offset-4"
                                     }`}
                                 >
                                     {link.name}

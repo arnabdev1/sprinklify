@@ -3,6 +3,8 @@
 Follow the steps below to run the project locally:
 
 ---
+Add gemini api key to:
+backend-spring/src/main/resourcs/application.properties
 
 ### ▶️ Frontend (React)
 

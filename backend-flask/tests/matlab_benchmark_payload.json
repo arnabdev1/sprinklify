@@ -1,0 +1,20 @@
+{
+  "sessionId": "test-session-1",
+  "geojson": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [0.0, 0.0],
+        [10.0, 0.0],
+        [10.0, 5.0],
+        [0.0, 5.0],
+        [0.0, 0.0]
+      ]
+    ]
+  },
+  "sprinklers": [
+    { "id": "s1", "x": 2.5, "y": 2.5, "range_m": 3.0, "start_deg": 0, "end_deg": 360 },
+    { "id": "s2", "x": 7.5, "y": 2.5, "range_m": 3.0, "start_deg": 0, "end_deg": 360 }
+  ],
+  "config": {}
+}

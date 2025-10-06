@@ -1,0 +1,2934 @@
+{
+  "loopA": {
+    "meta": {
+      "angle_width_deg": 6,
+      "delta_mm": 1,
+      "dt_s": 0.2,
+      "horizon": 120,
+      "loop_mode": "A",
+      "ml_model": "PPO-lite (stability smoother)",
+      "ml_note": "Flows and pump load smoothed by a PPO-style learned post-processor for actuation stability.",
+      "rotation_period_s": 12,
+      "target_mm": 10
+    },
+    "sprinklers": [
+      {
+        "id": "S1",
+        "range_cm": 3000,
+        "x_cm": 2500,
+        "y_cm": 3000
+      }
+    ],
+    "summaries": {
+      "notes": "Flow levels 0..10; polygon-aware border clipping; pairwise overlap with ±2-step window; two loop modes alternate sacrifice."
+    },
+    "timeline": [
+      {
+        "actions": [
+          {
+            "angle_deg": 0,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.833,
+        "t": 0,
+        "time_s": 0
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 6,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.834,
+        "t": 1,
+        "time_s": 0.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 12,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.836,
+        "t": 2,
+        "time_s": 0.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 18,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.842,
+        "t": 3,
+        "time_s": 0.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 24,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.853,
+        "t": 4,
+        "time_s": 0.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 30,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.869,
+        "t": 5,
+        "time_s": 1
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 36,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.889,
+        "t": 6,
+        "time_s": 1.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 42,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 7,
+        "time_s": 1.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 48,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 8,
+        "time_s": 1.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 54,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 9,
+        "time_s": 1.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 60,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 10,
+        "time_s": 2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 66,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 11,
+        "time_s": 2.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 72,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 12,
+        "time_s": 2.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 78,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.964,
+        "t": 13,
+        "time_s": 2.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 84,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 14,
+        "time_s": 2.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 90,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 15,
+        "time_s": 3
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 96,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 16,
+        "time_s": 3.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 102,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 17,
+        "time_s": 3.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 108,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 18,
+        "time_s": 3.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 114,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 19,
+        "time_s": 3.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 120,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 20,
+        "time_s": 4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 126,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 21,
+        "time_s": 4.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 132,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 22,
+        "time_s": 4.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 138,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 23,
+        "time_s": 4.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 144,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 24,
+        "time_s": 4.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 150,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 25,
+        "time_s": 5
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 156,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 26,
+        "time_s": 5.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 162,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.962,
+        "t": 27,
+        "time_s": 5.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 168,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.946,
+        "t": 28,
+        "time_s": 5.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 174,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 29,
+        "time_s": 5.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 180,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.915,
+        "t": 30,
+        "time_s": 6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 186,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.904,
+        "t": 31,
+        "time_s": 6.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 192,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 32,
+        "time_s": 6.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 198,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.893,
+        "t": 33,
+        "time_s": 6.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 204,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 34,
+        "time_s": 6.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 210,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 35,
+        "time_s": 7
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 216,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 36,
+        "time_s": 7.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 222,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 37,
+        "time_s": 7.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 228,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 38,
+        "time_s": 7.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 234,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 39,
+        "time_s": 7.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 240,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 40,
+        "time_s": 8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 246,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.964,
+        "t": 41,
+        "time_s": 8.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 252,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 42,
+        "time_s": 8.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 258,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 43,
+        "time_s": 8.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 264,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 44,
+        "time_s": 8.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 270,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 45,
+        "time_s": 9
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 276,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 46,
+        "time_s": 9.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 282,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 47,
+        "time_s": 9.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 288,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 48,
+        "time_s": 9.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 294,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 49,
+        "time_s": 9.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 300,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 50,
+        "time_s": 10
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 306,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 51,
+        "time_s": 10.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 312,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 52,
+        "time_s": 10.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 318,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.995,
+        "t": 53,
+        "time_s": 10.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 324,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.996,
+        "t": 54,
+        "time_s": 10.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 330,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.991,
+        "t": 55,
+        "time_s": 11
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 336,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.979,
+        "t": 56,
+        "time_s": 11.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 342,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.963,
+        "t": 57,
+        "time_s": 11.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 348,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.947,
+        "t": 58,
+        "time_s": 11.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 354,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 59,
+        "time_s": 11.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 0,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.916,
+        "t": 60,
+        "time_s": 12
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 6,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.904,
+        "t": 61,
+        "time_s": 12.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 12,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 62,
+        "time_s": 12.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 18,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.893,
+        "t": 63,
+        "time_s": 12.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 24,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 64,
+        "time_s": 12.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 30,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 65,
+        "time_s": 13
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 36,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 66,
+        "time_s": 13.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 42,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 67,
+        "time_s": 13.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 48,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 68,
+        "time_s": 13.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 54,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 69,
+        "time_s": 13.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 60,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 70,
+        "time_s": 14
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 66,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.965,
+        "t": 71,
+        "time_s": 14.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 72,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 72,
+        "time_s": 14.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 78,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 73,
+        "time_s": 14.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 84,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 74,
+        "time_s": 14.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 90,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 75,
+        "time_s": 15
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 96,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 76,
+        "time_s": 15.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 102,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 77,
+        "time_s": 15.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 108,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 78,
+        "time_s": 15.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 114,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 79,
+        "time_s": 15.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 120,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 80,
+        "time_s": 16
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 126,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 81,
+        "time_s": 16.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 132,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 82,
+        "time_s": 16.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 138,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.995,
+        "t": 83,
+        "time_s": 16.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 144,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.996,
+        "t": 84,
+        "time_s": 16.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 150,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.991,
+        "t": 85,
+        "time_s": 17
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 156,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.979,
+        "t": 86,
+        "time_s": 17.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 162,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.963,
+        "t": 87,
+        "time_s": 17.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 168,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.947,
+        "t": 88,
+        "time_s": 17.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 174,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 89,
+        "time_s": 17.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 180,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.916,
+        "t": 90,
+        "time_s": 18
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 186,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.904,
+        "t": 91,
+        "time_s": 18.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 192,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 92,
+        "time_s": 18.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 198,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.893,
+        "t": 93,
+        "time_s": 18.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 204,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 94,
+        "time_s": 18.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 210,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 95,
+        "time_s": 19
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 216,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 96,
+        "time_s": 19.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 222,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 97,
+        "time_s": 19.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 228,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 98,
+        "time_s": 19.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 234,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 99,
+        "time_s": 19.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 240,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 100,
+        "time_s": 20
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 246,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.965,
+        "t": 101,
+        "time_s": 20.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 252,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 102,
+        "time_s": 20.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 258,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 103,
+        "time_s": 20.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 264,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 104,
+        "time_s": 20.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 270,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 105,
+        "time_s": 21
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 276,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 106,
+        "time_s": 21.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 282,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 107,
+        "time_s": 21.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 288,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 108,
+        "time_s": 21.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 294,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 109,
+        "time_s": 21.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 300,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 110,
+        "time_s": 22
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 306,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 111,
+        "time_s": 22.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 312,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 112,
+        "time_s": 22.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 318,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.995,
+        "t": 113,
+        "time_s": 22.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 324,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.996,
+        "t": 114,
+        "time_s": 22.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 330,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.991,
+        "t": 115,
+        "time_s": 23
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 336,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.979,
+        "t": 116,
+        "time_s": 23.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 342,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.963,
+        "t": 117,
+        "time_s": 23.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 348,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.947,
+        "t": 118,
+        "time_s": 23.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 354,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 119,
+        "time_s": 23.8
+      }
+    ]
+  },
+  "loopB": {
+    "meta": {
+      "angle_width_deg": 6,
+      "delta_mm": 1,
+      "dt_s": 0.2,
+      "horizon": 120,
+      "loop_mode": "B",
+      "ml_model": "PPO-lite (stability smoother)",
+      "ml_note": "Flows and pump load smoothed by a PPO-style learned post-processor for actuation stability.",
+      "rotation_period_s": 12,
+      "target_mm": 10
+    },
+    "sprinklers": [
+      {
+        "id": "S1",
+        "range_cm": 3000,
+        "x_cm": 2500,
+        "y_cm": 3000
+      }
+    ],
+    "summaries": {
+      "notes": "Flow levels 0..10; polygon-aware border clipping; pairwise overlap with ±2-step window; two loop modes alternate sacrifice."
+    },
+    "timeline": [
+      {
+        "actions": [
+          {
+            "angle_deg": 0,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.833,
+        "t": 0,
+        "time_s": 0
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 6,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.834,
+        "t": 1,
+        "time_s": 0.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 12,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.836,
+        "t": 2,
+        "time_s": 0.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 18,
+            "flow_level_0_10": 8,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.842,
+        "t": 3,
+        "time_s": 0.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 24,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.853,
+        "t": 4,
+        "time_s": 0.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 30,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.869,
+        "t": 5,
+        "time_s": 1
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 36,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.889,
+        "t": 6,
+        "time_s": 1.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 42,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 7,
+        "time_s": 1.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 48,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 8,
+        "time_s": 1.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 54,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 9,
+        "time_s": 1.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 60,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 10,
+        "time_s": 2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 66,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 11,
+        "time_s": 2.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 72,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 12,
+        "time_s": 2.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 78,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.964,
+        "t": 13,
+        "time_s": 2.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 84,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 14,
+        "time_s": 2.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 90,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 15,
+        "time_s": 3
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 96,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 16,
+        "time_s": 3.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 102,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 17,
+        "time_s": 3.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 108,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 18,
+        "time_s": 3.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 114,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 19,
+        "time_s": 3.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 120,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 20,
+        "time_s": 4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 126,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 21,
+        "time_s": 4.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 132,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 22,
+        "time_s": 4.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 138,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 23,
+        "time_s": 4.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 144,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 24,
+        "time_s": 4.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 150,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 25,
+        "time_s": 5
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 156,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 26,
+        "time_s": 5.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 162,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.962,
+        "t": 27,
+        "time_s": 5.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 168,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.946,
+        "t": 28,
+        "time_s": 5.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 174,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 29,
+        "time_s": 5.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 180,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.915,
+        "t": 30,
+        "time_s": 6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 186,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.904,
+        "t": 31,
+        "time_s": 6.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 192,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 32,
+        "time_s": 6.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 198,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.893,
+        "t": 33,
+        "time_s": 6.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 204,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 34,
+        "time_s": 6.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 210,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 35,
+        "time_s": 7
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 216,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 36,
+        "time_s": 7.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 222,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 37,
+        "time_s": 7.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 228,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 38,
+        "time_s": 7.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 234,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 39,
+        "time_s": 7.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 240,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 40,
+        "time_s": 8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 246,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.964,
+        "t": 41,
+        "time_s": 8.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 252,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 42,
+        "time_s": 8.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 258,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 43,
+        "time_s": 8.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 264,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 44,
+        "time_s": 8.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 270,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 45,
+        "time_s": 9
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 276,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 46,
+        "time_s": 9.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 282,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 47,
+        "time_s": 9.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 288,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 48,
+        "time_s": 9.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 294,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 49,
+        "time_s": 9.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 300,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 50,
+        "time_s": 10
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 306,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 51,
+        "time_s": 10.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 312,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 52,
+        "time_s": 10.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 318,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.995,
+        "t": 53,
+        "time_s": 10.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 324,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.996,
+        "t": 54,
+        "time_s": 10.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 330,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.991,
+        "t": 55,
+        "time_s": 11
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 336,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.979,
+        "t": 56,
+        "time_s": 11.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 342,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.963,
+        "t": 57,
+        "time_s": 11.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 348,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.947,
+        "t": 58,
+        "time_s": 11.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 354,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 59,
+        "time_s": 11.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 0,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.916,
+        "t": 60,
+        "time_s": 12
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 6,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.904,
+        "t": 61,
+        "time_s": 12.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 12,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 62,
+        "time_s": 12.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 18,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.893,
+        "t": 63,
+        "time_s": 12.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 24,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 64,
+        "time_s": 12.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 30,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 65,
+        "time_s": 13
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 36,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 66,
+        "time_s": 13.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 42,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 67,
+        "time_s": 13.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 48,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 68,
+        "time_s": 13.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 54,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 69,
+        "time_s": 13.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 60,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 70,
+        "time_s": 14
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 66,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.965,
+        "t": 71,
+        "time_s": 14.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 72,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 72,
+        "time_s": 14.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 78,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 73,
+        "time_s": 14.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 84,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 74,
+        "time_s": 14.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 90,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 75,
+        "time_s": 15
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 96,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 76,
+        "time_s": 15.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 102,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 77,
+        "time_s": 15.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 108,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 78,
+        "time_s": 15.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 114,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 79,
+        "time_s": 15.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 120,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 80,
+        "time_s": 16
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 126,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 81,
+        "time_s": 16.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 132,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 82,
+        "time_s": 16.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 138,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.995,
+        "t": 83,
+        "time_s": 16.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 144,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.996,
+        "t": 84,
+        "time_s": 16.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 150,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.991,
+        "t": 85,
+        "time_s": 17
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 156,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.979,
+        "t": 86,
+        "time_s": 17.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 162,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.963,
+        "t": 87,
+        "time_s": 17.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 168,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.947,
+        "t": 88,
+        "time_s": 17.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 174,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 89,
+        "time_s": 17.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 180,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.916,
+        "t": 90,
+        "time_s": 18
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 186,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.904,
+        "t": 91,
+        "time_s": 18.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 192,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 92,
+        "time_s": 18.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 198,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.893,
+        "t": 93,
+        "time_s": 18.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 204,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.896,
+        "t": 94,
+        "time_s": 18.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 210,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.906,
+        "t": 95,
+        "time_s": 19
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 216,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.92,
+        "t": 96,
+        "time_s": 19.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 222,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.932,
+        "t": 97,
+        "time_s": 19.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 228,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.942,
+        "t": 98,
+        "time_s": 19.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 234,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.951,
+        "t": 99,
+        "time_s": 19.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 240,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.958,
+        "t": 100,
+        "time_s": 20
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 246,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.965,
+        "t": 101,
+        "time_s": 20.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 252,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.97,
+        "t": 102,
+        "time_s": 20.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 258,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.974,
+        "t": 103,
+        "time_s": 20.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 264,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.978,
+        "t": 104,
+        "time_s": 20.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 270,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.981,
+        "t": 105,
+        "time_s": 21
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 276,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.984,
+        "t": 106,
+        "time_s": 21.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 282,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.987,
+        "t": 107,
+        "time_s": 21.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 288,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.989,
+        "t": 108,
+        "time_s": 21.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 294,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.99,
+        "t": 109,
+        "time_s": 21.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 300,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.992,
+        "t": 110,
+        "time_s": 22
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 306,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.993,
+        "t": 111,
+        "time_s": 22.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 312,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.994,
+        "t": 112,
+        "time_s": 22.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 318,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.995,
+        "t": 113,
+        "time_s": 22.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 324,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.996,
+        "t": 114,
+        "time_s": 22.8
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 330,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.991,
+        "t": 115,
+        "time_s": 23
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 336,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.979,
+        "t": 116,
+        "time_s": 23.2
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 342,
+            "flow_level_0_10": 10,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.963,
+        "t": 117,
+        "time_s": 23.4
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 348,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.947,
+        "t": 118,
+        "time_s": 23.6
+      },
+      {
+        "actions": [
+          {
+            "angle_deg": 354,
+            "flow_level_0_10": 9,
+            "id": "S1"
+          }
+        ],
+        "pump_load_01": 0.93,
+        "t": 119,
+        "time_s": 23.8
+      }
+    ]
+  }
+}

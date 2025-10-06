@@ -1,0 +1,31 @@
+{
+  "geojson": {
+    "type": "FeatureCollection",
+    "features": [
+      { "type": "Feature", "properties": { "name": "lawn" },
+        "geometry": { "type": "Polygon", "coordinates": [[[600,0],[600,598],[998,598],[998,0],[600,0]]] } },
+      { "type": "Feature", "properties": { "name": "lawn" },
+        "geometry": { "type": "Polygon", "coordinates": [[[0,0],[0,598],[400,598],[400,0],[0,0]]] } },
+      { "type": "Feature", "properties": { "name": "sprinkler", "range_cm": 300.0 },
+        "geometry": { "type": "Point", "coordinates": [202,302] } },
+      { "type": "Feature", "properties": { "name": "sprinkler", "range_cm": 300.0 },
+        "geometry": { "type": "Point", "coordinates": [802,302] } }
+    ]
+  },
+  "config": {
+  "target_mm": 10.0,
+  "delta_mm": 0.5,
+  "dt_s": 2,
+  "horizon": 600,
+  "grid_res_cm": 10.0,
+  "omega_deg_per_s": 45.0,
+  "pump_capacity_lpm": 30.0,
+  "flow_levels": 5,
+  "sector_width_deg": 60.0,
+  "kernel_radial_decay": 1.2,
+  "px_to_cm": 1.0,
+  "stop_coverage_pct": 95.0,
+  "min_runtime_steps": 6
+},
+"sessionId": "123"
+}

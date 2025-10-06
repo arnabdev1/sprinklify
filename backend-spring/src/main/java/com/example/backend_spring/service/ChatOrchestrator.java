@@ -20,6 +20,13 @@ public class ChatOrchestrator {
 
     private final Map<String, ConversationState> sessions = new ConcurrentHashMap<>();
 
+    // Expose collected conversation state for other services (e.g., Advisor)
+    public LawnDtos.LawnSpec getCollectedSpec(String sessionId) {
+        ConversationState state = sessions.get(sessionId);
+        if (state == null) return new LawnDtos.LawnSpec();
+        return state.collected;
+    }
+
     public ChatOrchestrator(LlmParserService parser,
                             OptimizerService optimizer,
                             GeoJsonService geojson,

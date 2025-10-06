@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { useUserContext } from '../UserContext';
+import { formatMarkdownToHtml } from "../utils/formatMarkdown";
 
 interface Message {
   sender: "user" | "bot";
@@ -9,7 +11,13 @@ const Chatbot: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [sessionId] = useState(() => crypto.randomUUID());
+  const { sessionId: ctxSessionId, setSessionId } = useUserContext();
+  const [sessionId, setLocalSessionId] = useState<string>(() => ctxSessionId ?? crypto.randomUUID());
+
+  useEffect(() => {
+    if (!ctxSessionId) setSessionId(sessionId);
+    else setLocalSessionId(ctxSessionId);
+  }, [ctxSessionId, sessionId, setSessionId]);
 
   const sendMessage = async () => {
     if (!input.trim()) return;
@@ -77,11 +85,11 @@ const Chatbot: React.FC = () => {
                   borderRadius: "16px",
                   maxWidth: "80%",
                 }}>
-                  {msg.text}
+                  <div dangerouslySetInnerHTML={{__html: formatMarkdownToHtml(msg.text)}} />
                 </div>
               ) : (
                 <div style={{ maxWidth: "80%", margin: "0 auto" }}>
-                  {msg.text}
+                  <div dangerouslySetInnerHTML={{__html: formatMarkdownToHtml(msg.text)}} />
                 </div>
               )}
             </div>

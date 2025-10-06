@@ -1,7 +1,10 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaUpload, FaImage, FaFileAlt, FaArrowDown, FaCheck, FaSpinner } from 'react-icons/fa';
 import backend from '../api/backend';
+import api from '../api/backend';
+import { useUserContext } from '../UserContext';
+import { useNavigate } from 'react-router-dom';
 
 const Optimizer: React.FC = () => {
   const [selectedOption, setSelectedOption] = useState<'image' | 'text' | null>(null);
@@ -11,6 +14,7 @@ const Optimizer: React.FC = () => {
   const [geojson, setGeojson] = useState<unknown | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const sessionRef = useRef<string | null>(null);
+  const { sessionId: ctxSessionId, setSessionId } = useUserContext();
   const [plan, setPlan] = useState<unknown | null>(null);
   const [planSuccess, setPlanSuccess] = useState(false);
   const [planError, setPlanError] = useState<string | null>(null);
@@ -18,6 +22,16 @@ const Optimizer: React.FC = () => {
   const [isProcessing, setIsProcessing] = useState(false);
   const [messages, setMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const [copiedGeo, setCopiedGeo] = useState(false);
+  const [copiedPlan, setCopiedPlan] = useState(false);
+  const [waterSavingsPct, setWaterSavingsPct] = useState<number | null>(null);
+  const [litersSaved, setLitersSaved] = useState<number | null>(null);
+  const [coverageDecreasePct, setCoverageDecreasePct] = useState<number | null>(null);
+  const [coverageDeltaM2, setCoverageDeltaM2] = useState<number | null>(null);
+  const [showSummary, setShowSummary] = useState(false);
+  const [summaryText, setSummaryText] = useState<string | null>(null);
+  const [summaryLoading, setSummaryLoading] = useState(false);
+  const navigate = useNavigate();
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     // When the user selects a file we only store it locally.
@@ -34,6 +48,33 @@ const Optimizer: React.FC = () => {
     setSelectedFile(file);
   };
 
+  // Switch between image/text modes and clear the other mode's transient state
+  const handleSelectOption = (option: 'image' | 'text' | null) => {
+    if (option === selectedOption) {
+      // toggle off
+      setSelectedOption(null);
+      return;
+    }
+
+    // If switching to text, clear image-upload-specific state
+    if (option === 'text') {
+      setSelectedFile(null);
+      setIsUploading(false);
+      setUploadSuccess(false);
+      setUploadError(null);
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+
+    // If switching to image, clear text-input-specific state
+    if (option === 'image') {
+      setTextInput('');
+      setMessages([]);
+      setIsProcessing(false);
+    }
+
+    setSelectedOption(option);
+  };
+
   const handleConvertToGeojson = async () => {
     if (!selectedFile) return;
     setIsUploading(true);
@@ -41,8 +82,9 @@ const Optimizer: React.FC = () => {
     setUploadSuccess(false);
 
     try {
-      const sessionId = sessionRef.current || backend.makeSessionId();
-      sessionRef.current = sessionId;
+  const sessionId = sessionRef.current || ctxSessionId || backend.makeSessionId();
+  sessionRef.current = sessionId;
+  if (!ctxSessionId) setSessionId(sessionId);
 
       const res = await backend.uploadImageFile(selectedFile, sessionId);
       if (res?.success && res.geojson) {
@@ -67,14 +109,17 @@ const Optimizer: React.FC = () => {
     setPlanError(null);
 
     try {
-      const sessionId = sessionRef.current || backend.makeSessionId();
+  const sessionId = sessionRef.current || ctxSessionId || backend.makeSessionId();
       // Ensure the loading UI is visible for at least 3 seconds to reflect a major operation
       const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
       const req = backend.requestOptimizedPlan(sessionId, geojson, {});
+  sessionRef.current = sessionId;
+  if (!ctxSessionId) setSessionId(sessionId);
       const [res] = await Promise.all([req, sleep(3000)]);
       if (res?.success && res.plan) {
         setPlan(res.plan);
         setPlanSuccess(true);
+        // compute metrics will run in useEffect
       } else {
         setPlanError(res?.message || 'Optimizer did not return a plan');
       }
@@ -84,6 +129,59 @@ const Optimizer: React.FC = () => {
       setIsProcessing(false);
     }
   };
+
+  // When a new plan is received, compute water savings and coverage delta
+  useEffect(() => {
+    if (!plan) {
+      setWaterSavingsPct(null);
+      setLitersSaved(null);
+      setCoverageDecreasePct(null);
+      setCoverageDeltaM2(null);
+      return;
+    }
+
+    try {
+      const p: any = plan as any;
+      const summary = p.summary || {};
+      const chosen = summary.chosen_loop || Object.keys(p.loops || {})[0];
+      const loops = p.loops || {};
+
+      // baseline should live under any loop's analysis.baseline
+      const loopKeys = Object.keys(loops);
+      const sampleLoop = loops[loopKeys[0]] || {};
+      const baseline = (sampleLoop.analysis && sampleLoop.analysis.baseline) || sampleLoop?.analysis?.baseline || null;
+      const optimized = (chosen && loops[chosen] && loops[chosen].analysis && loops[chosen].analysis.optimized) || null;
+
+      const baselineLit = baseline?.total_liters ?? null;
+      const optLit = optimized?.total_liters ?? null;
+      const baselineCov = baseline?.covered_m2 ?? null;
+      const optCov = optimized?.covered_m2 ?? null;
+
+      if (baselineLit != null && optLit != null && baselineLit > 0) {
+        const saved = baselineLit - optLit;
+        setLitersSaved(Math.round(saved * 1000) / 1000);
+        setWaterSavingsPct(Math.round((saved / baselineLit) * 10000) / 100);
+      } else {
+        setLitersSaved(null);
+        setWaterSavingsPct(null);
+      }
+
+      if (baselineCov != null && optCov != null && baselineCov > 0) {
+        const delta = baselineCov - optCov;
+        setCoverageDeltaM2(Math.round(delta * 1000) / 1000);
+        setCoverageDecreasePct(Math.round((delta / baselineCov) * 10000) / 100);
+      } else {
+        setCoverageDeltaM2(null);
+        setCoverageDecreasePct(null);
+      }
+    } catch (e) {
+      console.warn('Failed to compute plan metrics', e);
+      setWaterSavingsPct(null);
+      setLitersSaved(null);
+      setCoverageDecreasePct(null);
+      setCoverageDeltaM2(null);
+    }
+  }, [plan]);
 
   function getErrorMessage(err: unknown) {
     if (!err) return 'Unknown error';
@@ -107,8 +205,9 @@ const Optimizer: React.FC = () => {
     setUploadError(null);
 
     try {
-      const sessionId = sessionRef.current || backend.makeSessionId();
+      const sessionId = sessionRef.current || ctxSessionId || backend.makeSessionId();
       sessionRef.current = sessionId;
+      if (!ctxSessionId) setSessionId(sessionId);
 
       const res = await backend.postChatMessage(sessionId, userText);
       // res shape: { assistantMessage, done, geojson }
@@ -119,6 +218,12 @@ const Optimizer: React.FC = () => {
         // chat finished and geojson produced
         setGeojson(res.geojson);
         setUploadSuccess(true);
+        // also send this parsed lawn info to the advisor so it remembers
+        try {
+          await api.postAdvisorContext(sessionId, res.geojson);
+        } catch (e) {
+          console.warn('Failed to send advisor context', e);
+        }
       }
     } catch (err: unknown) {
       const errMsg = getErrorMessage(err);
@@ -181,7 +286,7 @@ const Optimizer: React.FC = () => {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-blue-900/20 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-4 py-20">
+      <div className="relative z-10 min-h-[screen] flex items-center justify-center px-4 py-20">
         <motion.div
           initial="hidden"
           animate="visible"
@@ -205,7 +310,7 @@ const Optimizer: React.FC = () => {
           >
             {/* Upload Image Button */}
             <motion.button
-              onClick={() => setSelectedOption(selectedOption === 'image' ? null : 'image')}
+              onClick={() => handleSelectOption('image')}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className={`p-8 rounded-2xl border-2 transition-all duration-300 ${
@@ -223,7 +328,7 @@ const Optimizer: React.FC = () => {
 
             {/* Describe Text Button */}
             <motion.button
-              onClick={() => setSelectedOption(selectedOption === 'text' ? null : 'text')}
+              onClick={() => handleSelectOption('text')}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               className={`p-8 rounded-2xl border-2 transition-all duration-300 ${
@@ -433,18 +538,159 @@ const Optimizer: React.FC = () => {
 
                 {planError && <div className="mt-2 text-sm text-red-400">{planError}</div>}
 
+                {/* GeoJSON display + copy */}
+                <div className="mt-3 text-xs text-gray-200 text-left">
+                  <div className="font-semibold mb-2 flex items-center justify-between">
+                    <div>GeoJSON produced (raw)</div>
+                    <div className="flex items-center gap-2">
+                      <button
+                        onClick={async () => {
+                          try {
+                            const text = typeof geojson === 'string' ? geojson : JSON.stringify(geojson, null, 2);
+                            await navigator.clipboard.writeText(text);
+                            setCopiedGeo(true);
+                            setTimeout(() => setCopiedGeo(false), 1800);
+                          } catch (e) {
+                            console.error('copy geojson failed', e);
+                          }
+                        }}
+                        className="px-2 py-1 bg-blue-600 rounded text-white text-xs"
+                      >
+                        {copiedGeo ? 'Copied!' : 'Copy GeoJSON'}
+                      </button>
+                    </div>
+                  </div>
+                  <pre className="overflow-auto max-h-60 text-[12px] bg-black/30 p-3 rounded text-left whitespace-pre-wrap break-words">{typeof geojson === 'string' ? geojson : JSON.stringify(geojson, null, 2)}</pre>
+                </div>
+
                 {Boolean(plan) && (
                   <div className="mt-3 text-xs text-gray-200 text-left">
-                    <div className="font-semibold mb-2">Plan produced and saved to Database:</div>
+                    <div className="font-semibold mb-2 flex items-center justify-between">
+                      <div>Plan produced and saved to Database:</div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={async () => {
+                            try {
+                              const text = typeof plan === 'string' ? plan : JSON.stringify(plan, null, 2);
+                              await navigator.clipboard.writeText(text);
+                              setCopiedPlan(true);
+                              setTimeout(() => setCopiedPlan(false), 1800);
+                            } catch (e) {
+                              console.error('copy plan failed', e);
+                            }
+                          }}
+                          className="px-2 py-1 bg-blue-600 rounded text-white text-xs"
+                        >
+                          {copiedPlan ? 'Copied!' : 'Copy plan.json'}
+                        </button>
+                      </div>
+                    </div>
                     <pre className="overflow-auto max-h-60 text-[12px] bg-black/30 p-3 rounded text-left whitespace-pre-wrap break-words">{typeof plan === 'string' ? plan : JSON.stringify(plan, null, 2)}</pre>
+
+                    {/* Water / Coverage summary */}
+                    <div className="mt-4 grid sm:grid-cols-2 gap-4">
+                      <div className="p-3 bg-green-900/30 rounded-lg border border-green-700/20">
+                        <div className="text-sm text-green-300 font-semibold">Water Savings</div>
+                        {waterSavingsPct != null ? (
+                          <div className="mt-2">
+                            <div className="text-3xl font-bold text-white">{waterSavingsPct}%</div>
+                            <div className="text-sm text-gray-300">Estimated liters saved: {litersSaved} L</div>
+                          </div>
+                        ) : (
+                          <div className="mt-2 text-sm text-gray-300">N/A</div>
+                        )}
+                      </div>
+
+                      <div className="p-3 bg-yellow-900/30 rounded-lg border border-yellow-700/20">
+                        <div className="text-sm text-yellow-300 font-semibold">Coverage Change</div>
+                        {coverageDecreasePct != null ? (
+                          <div className="mt-2">
+                            <div className="text-3xl font-bold text-white">{coverageDecreasePct}%</div>
+                            <div className="text-sm text-gray-300">Δ Coverage: {coverageDeltaM2} m²</div>
+                          </div>
+                        ) : (
+                          <div className="mt-2 text-sm text-gray-300">N/A</div>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-end">
+                      <div className="flex items-center gap-3">
+                        <button
+                          onClick={() => {
+                            // pass plan and computed metrics via navigation state
+                            navigate('/insights', { state: { summary: (plan as any).summary || {}, waterSavingsPct, litersSaved, coverageDecreasePct, coverageDeltaM2 } });
+                          }}
+                          className="px-4 py-2 bg-gradient-to-r from-green-500 to-teal-500 rounded-lg text-black font-semibold"
+                        >
+                          View Insights Dashboard
+                        </button>
+
+                        <button
+                          onClick={async () => {
+                            // toggle the summary box open
+                            setShowSummary((s) => !s);
+                            // if opening and we don't have a summary, fetch it
+                            if (!showSummary && !summaryText) {
+                              try {
+                                setSummaryLoading(true);
+                                const sid = sessionRef.current || ctxSessionId || backend.makeSessionId();
+                                sessionRef.current = sid;
+                                if (!ctxSessionId) setSessionId(sid);
+                                const payload: any = {
+                                  sessionId: sid,
+                                  extras: { plan: plan, geojson }
+                                };
+                                // custom instructions: we will pass them in extras so the server can forward to Gemini
+                                payload.extras.__summaryInstruction = `Using the plan.json, explain one full rotation of every sprinkler. Sprinklers decrease waterflow to save water at overlap points (when two sprinklers' radar overlaps, the plan should reduce one or both flows so the overlapped section isn't overwatered). If part of a sprinkler's radar falls outside the lawn, the sprinkler should decrease flow accordingly to avoid wasting water by spraying outside. The bot should identify places where the plan.json may not enforce these reductions and describe what should occur (the intended behavior), not merely describe the mistaken value. Waterflow levels are 1..10. Describe the optimal movement and flow levels for every time entry in the plan.json, keeping the geojson map in mind.`;
+
+                                const res = await api.postSummarizePlan({ sessionId: sid, payload: payload.extras });
+                                setSummaryText(res?.reportText || JSON.stringify(res));
+                              } catch (e) {
+                                console.error('summary failed', e);
+                                setSummaryText('Summary request failed.');
+                              } finally {
+                                setSummaryLoading(false);
+                              }
+                            }
+                          }}
+                          className="px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-lg text-white font-semibold"
+                        >
+                          Summarize with Gemini
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
               </motion.div>
             )}
           </AnimatePresence>
 
+          {/* Summary drawer shown when user clicks Summarize */}
+          <AnimatePresence>
+            {showSummary && (
+              <motion.div initial={{opacity:0, y:12}} animate={{opacity:1, y:0}} exit={{opacity:0, y:12}} className="max-w-6xl mx-auto mt-6 p-6 bg-black/40 border border-blue-800/30 rounded-2xl">
+                <div className="flex items-center justify-between mb-3">
+                  <h4 className="text-lg font-semibold">Plan Summary (Gemini)</h4>
+                  <div className="text-sm text-gray-300">{summaryLoading ? 'Generating…' : 'Ready'}</div>
+                </div>
+                <div className="min-h-[120px] p-4 bg-black/20 rounded">
+                  {summaryLoading && <div className="text-gray-300">Generating plan summary…</div>}
+                  {!summaryLoading && summaryText && (
+                    <motion.div initial={{opacity:0}} animate={{opacity:1}} className="prose prose-invert text-sm">
+                      <pre className="whitespace-pre-wrap">{summaryText}</pre>
+                    </motion.div>
+                  )}
+                  {!summaryLoading && !summaryText && (
+                    <div className="text-gray-400">Click "Summarize with Gemini" to generate a detailed summary of the plan.json.</div>
+                  )}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
           {/* Tips Section */}
-          {!selectedOption && (
+          {/* {!selectedOption && (
             <motion.div
               variants={itemVariants}
               className="mt-16 bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-blue-500/20"
@@ -468,7 +714,7 @@ const Optimizer: React.FC = () => {
                 </div>
               </div>
             </motion.div>
-          )}
+          )} */}
         </motion.div>
       </div>
     </div>

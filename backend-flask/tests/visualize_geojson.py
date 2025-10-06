@@ -5,61 +5,19 @@ from shapely.geometry import shape
 
 # Load GeoJSON (already in variable)
 geojson ={
-  "type": "FeatureCollection",
-  "features": [
-    {
-      "type": "Feature",
-      "properties": { "name": "lawn" },
-      "geometry": {
-        "type": "Polygon",
-        "coordinates": [[
-          [200, 200],
-          [1200, 200],
-          [1200, 800],
-          [400, 800],
-          [400, 1400],
-          [200, 1400],
-          [200, 200]
-        ]]
-      }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [1100, 300] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [1100, 600] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [700, 300] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [700, 600] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [300, 300] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [300, 600] }
-    },
-    {
-      "type": "Feature",
-      "properties": { "name": "sprinkler", "range_cm": 200 },
-      "geometry": { "type": "Point", "coordinates": [300, 1150] }
-    }
-  ]
-}
+    "type": "FeatureCollection",
+    "features": [
+      { "type": "Feature", "properties": { "name": "lawn" },
+        "geometry": { "type": "Polygon", "coordinates": [[[600,0],[600,598],[998,598],[998,0],[600,0]]] } },
+      { "type": "Feature", "properties": { "name": "lawn" },
+        "geometry": { "type": "Polygon", "coordinates": [[[0,0],[0,598],[400,598],[400,0],[0,0]]] } },
+      { "type": "Feature", "properties": { "name": "sprinkler", "range_cm": 300.0 },
+        "geometry": { "type": "Point", "coordinates": [202,302] } },
+      { "type": "Feature", "properties": { "name": "sprinkler", "range_cm": 300.0 },
+        "geometry": { "type": "Point", "coordinates": [802,302] } }
+    ]
+  }
+  
 # ✅ Access features correctly
 features = geojson["features"]
 
@@ -88,5 +46,5 @@ for feature in features:
         if range_cm > 0:
             cv2.circle(img, (x, y), range_cm, (255, 200, 200), 1, lineType=cv2.LINE_AA)
 
-cv2.imwrite("visualized.png", img)
+cv2.imwrite("visualized_5.png", img)
 print("✅ Saved visualization as visualized.png")

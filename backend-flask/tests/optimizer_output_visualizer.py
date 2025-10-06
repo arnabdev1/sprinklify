@@ -7,8 +7,8 @@ from shapely.geometry import shape
 # =========================
 # CONFIG
 # =========================
-PLAN_JSON_FILE = "plan_3.json"     # Optimizer output (loopA or loopB)
-GEOJSON_FILE = "input_3.geojson"   # Optional (to draw lawn polygons)
+PLAN_JSON_FILE = "plan_4.json"     # Optimizer output (loopA or loopB)
+GEOJSON_FILE = "input_4.geojson"   # Optional (to draw lawn polygons)
 LOOPS = 5
 
 # Visual style
@@ -186,4 +186,4 @@ if __name__ == "__main__":
     except Exception:
         geo = None
 
-    run_demo(plan, geojson=geo, loops=LOOPS, output_video="sprinkler_demo_3.mp4")
+    run_demo(plan, geojson=geo, loops=LOOPS, output_video="sprinkler_demo_4.mp4")

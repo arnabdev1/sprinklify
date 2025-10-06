@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { FaLeaf, FaWater, FaChartLine, FaCogs, FaRocket, FaLightbulb } from 'react-icons/fa';
 
 const Home: React.FC = () => {
@@ -120,22 +120,7 @@ const Home: React.FC = () => {
             </Link>
           </motion.div>
 
-          {/* Stats */}
-          <motion.div 
-            variants={itemVariants}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto"
-          >
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.05 }}
-                className="bg-white/5 backdrop-blur-sm rounded-xl p-6 border border-blue-500/20 hover:border-blue-400/40 transition-all duration-300"
-              >
-                <div className="text-3xl md:text-4xl font-bold text-blue-400 mb-2">{stat.number}</div>
-                <div className="text-gray-300 text-sm md:text-base">{stat.label}</div>
-              </motion.div>
-            ))}
-          </motion.div>
+
         </motion.div>
       </section>
 
@@ -212,14 +197,26 @@ const Home: React.FC = () => {
             </p>
             <motion.div
               whileHover={{ scale: 1.05 }}
-              className="inline-block px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-green-500/25 transition-all duration-300"
+              className="inline-block"
             >
-              Join the Water Conservation Revolution
+              <CTAButton />
             </motion.div>
           </motion.div>
         </motion.div>
       </section>
     </div>
+  );
+};
+
+const CTAButton: React.FC = () => {
+  const navigate = useNavigate();
+  return (
+    <button
+      onClick={() => navigate('/optimizer')}
+      className="px-8 py-4 bg-gradient-to-r from-green-600 to-blue-600 text-white font-semibold rounded-xl shadow-lg hover:shadow-green-500/25 transition-all duration-300"
+    >
+      Join the Water Conservation Revolution
+    </button>
   );
 };
 
